@@ -15,6 +15,7 @@ Aplikasi pemesanan, antrian, dan manajemen layanan cuci motor berbasis Android (
 | 3 | 26 Nov 2026 | SRS v1.0 Final: bab 4 sampai 6 dan Appendix A sampai C, termasuk diagram analisis |
 | 3 (revisi) | 28 Nov 2026 | Revisi SRS: fitur foto motor dihapus (menjadi 55 kebutuhan fungsional), ERD dan activity diagram swimlane diperbarui untuk seluruh fitur |
 | 4 | 5 Des 2026 | SRS v1.1 Revisi Final: diagram analisis dipindah ke bab 2 dan 3, ERD dan kamus data dilengkapi, database dipertegas MySQL |
+| 5 | 12 Des 2026 | Backend REST API (Express dan MySQL): autentikasi JWT, CRUD seluruh fitur, nomor antrian otomatis, pembayaran tunai, dan laporan harian |
 
 ## Detail Progress
 
@@ -45,19 +46,31 @@ Aplikasi pemesanan, antrian, dan manajemen layanan cuci motor berbasis Android (
 - Appendix disederhanakan menjadi Appendix A (glosarium) dan Appendix B (daftar isu), karena analysis models sudah masuk ke bab 2 dan 3.
 - Revision History diperbarui ke versi 1.1 dan daftar isi disesuaikan. Jumlah kebutuhan fungsional tetap 55.
 
+### Minggu 5: Backend REST API (6 - 13 Desember 2026)
+- Menyusun backend memakai Express.js dan MySQL dengan struktur folder per layer (routes, controllers, middleware, config, utils).
+- Skema database `schema.sql` mengikuti kamus data SRS bab 6.2: 6 tabel (user, motor, layanan, karyawan, pesanan, refresh_token) beserta data awal layanan.
+- Autentikasi: registrasi customer, login, access token JWT 15 menit, refresh token 7 hari yang disimpan di database dan dicabut saat logout, password di-hash dengan bcrypt.
+- Otorisasi dua role (Admin dan Customer) lewat middleware, akses di luar hak ditolak dengan HTTP 403. Akun Admin dibuat lewat script `seed-admin.js`.
+- 33 endpoint sesuai tabel SRS bagian 4.3: layanan, customer, motor, karyawan, pesanan, dan laporan harian, lengkap dengan pencarian dan validasi input.
+- Pesanan: nomor antrian otomatis per tanggal tanpa duplikat, posisi antrian, total harga dari harga layanan, ubah atau batal oleh customer hanya saat status menunggu, ubah status, penugasan karyawan aktif, dan penandaan lunas oleh Admin.
+- Laporan harian: jumlah motor selesai, total pendapatan dari pesanan lunas, dan jumlah motor per karyawan.
+- Dokumentasi endpoint di `backend/API.md` dan tes integrasi `backend/tests/api.test.js` dengan 80 pengecekan.
+
 ## Status Fitur
 
-| Fitur | Status |
-|---|---|
-| Autentikasi (login, register, JWT, refresh token) | Belum |
-| Manajemen layanan | Belum |
-| Manajemen customer | Belum |
-| Manajemen motor | Belum |
-| Manajemen pesanan dan antrian | Belum |
-| Manajemen karyawan | Belum |
-| Pembayaran tunai | Belum |
-| Riwayat dan laporan harian | Belum |
-| Penyimpanan file lokal (ekspor dan baca file laporan CSV) | Belum |
+Keterangan: sudah selesai, belum dikerjakan, atau tidak ada di sisi tersebut (-).
+
+| Fitur | Backend | Android |
+|---|---|---|
+| Autentikasi (login, register, JWT, refresh token) | Selesai | Belum |
+| Manajemen layanan | Selesai | Belum |
+| Manajemen customer | Selesai | Belum |
+| Manajemen motor | Selesai | Belum |
+| Manajemen pesanan dan antrian | Selesai | Belum |
+| Manajemen karyawan | Selesai | Belum |
+| Pembayaran tunai | Selesai | Belum |
+| Riwayat dan laporan harian | Selesai | Belum |
+| Penyimpanan file lokal (ekspor dan baca file laporan CSV) | - | Belum |
 
 ## Dokumen
 
@@ -65,4 +78,4 @@ Aplikasi pemesanan, antrian, dan manajemen layanan cuci motor berbasis Android (
 - [SRS v0.2 Tahap 2](docs/SRS_GasCuciMotor_v0.2_Tahap2.docx)
 - [SRS v1.0 Final](docs/SRS_GasCuciMotor_v1.0_Final.docx)
 - [SRS v1.1 Revisi Final](docs/SRS_GasCuciMotor_v1_1.docx)
-- [GasCuciMotor_SRS_0226 (1)](docs/SRS_GasCuciMotor_v1_1.docx)
+- [Dokumentasi API backend](backend/API.md)
