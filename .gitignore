@@ -1,0 +1,28 @@
+# Built application files
+*.apk
+*.apks
+*.aab
+.output.json
+
+# Files for the IDE
+.idea/
+.gradle/
+build/
+*.iml
+*.hprof
+.caches/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# Secrets and environment files
+.env
+*.env
+secret.*
+secrets.*
+*.jks
+*.keystore
+
+# macOS
+.DS_Store
