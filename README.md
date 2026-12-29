@@ -16,6 +16,8 @@ Aplikasi pemesanan, antrian, dan manajemen layanan cuci motor berbasis Android (
 | 3 (revisi) | 28 Nov 2026 | Revisi SRS: fitur foto motor dihapus (menjadi 55 kebutuhan fungsional), ERD dan activity diagram swimlane diperbarui untuk seluruh fitur |
 | 4 | 5 Des 2026 | SRS v1.1 Revisi Final: diagram analisis dipindah ke bab 2 dan 3, ERD dan kamus data dilengkapi, database dipertegas MySQL |
 | 5 | 12 Des 2026 | Backend REST API (Express dan MySQL): autentikasi JWT, CRUD seluruh fitur, nomor antrian otomatis, pembayaran tunai, dan laporan harian |
+| 6 | 27 Des 2026 | Fondasi Android: model data, Retrofit dengan JWT dan refresh token, repository, penyimpanan token dan file laporan |
+| 7 | 29 Des 2026 | UI Android (Jetpack Compose): tema, komponen reusable, navigasi, screen dan ViewModel seluruh fitur, validasi, error handling, dan unit test |
 
 ## Detail Progress
 
@@ -56,21 +58,35 @@ Aplikasi pemesanan, antrian, dan manajemen layanan cuci motor berbasis Android (
 - Laporan harian: jumlah motor selesai, total pendapatan dari pesanan lunas, dan jumlah motor per karyawan.
 - Dokumentasi endpoint di `backend/API.md` dan tes integrasi `backend/tests/api.test.js` dengan 80 pengecekan.
 
+### Minggu 6: Fondasi Android (24 - 27 Desember 2026)
+- Melengkapi `.gitignore` untuk file build, konfigurasi IDE, dan file rahasia.
+- Penyimpanan lokal: `TokenStore` (token dan data sesi di SharedPreferences), `ReportFileStore` (ekspor dan baca laporan CSV), dan `SessionEvents` (notifikasi sesi kedaluwarsa).
+- Model data request dan response.
+- Jaringan: Retrofit dan OkHttp (`ApiClient`, `ApiService`), `AuthInterceptor`, `TokenAuthenticator` untuk refresh token, dan `safeApi` untuk penanganan error.
+- Repository: autentikasi, customer, karyawan, layanan, motor, pesanan, dan laporan.
+
+### Minggu 7: UI Android (27 - 29 Desember 2026)
+- Tema Material 3, komponen UI reusable, dan navigasi Compose.
+- Screen dan ViewModel: login, register, home (menu sesuai role), layanan, customer, motor, karyawan, pesanan, riwayat, dan laporan harian.
+- Integrasi `AppContainer`, `GasCuciApp`, dan `MainActivity`.
+- Perbaikan validasi form, pesan error jaringan, dan tampilan loading.
+- Unit test untuk fungsi format dan validasi, serta catatan arsitektur.
+
 ## Status Fitur
 
 Keterangan: sudah selesai, belum dikerjakan, atau tidak ada di sisi tersebut (-).
 
 | Fitur | Backend | Android |
 |---|---|---|
-| Autentikasi (login, register, JWT, refresh token) | Selesai | Belum |
-| Manajemen layanan | Selesai | Belum |
-| Manajemen customer | Selesai | Belum |
-| Manajemen motor | Selesai | Belum |
-| Manajemen pesanan dan antrian | Selesai | Belum |
-| Manajemen karyawan | Selesai | Belum |
-| Pembayaran tunai | Selesai | Belum |
-| Riwayat dan laporan harian | Selesai | Belum |
-| Penyimpanan file lokal (ekspor dan baca file laporan CSV) | - | Belum |
+| Autentikasi (login, register, JWT, refresh token) | Selesai | Selesai |
+| Manajemen layanan | Selesai | Selesai |
+| Manajemen customer | Selesai | Selesai |
+| Manajemen motor | Selesai | Selesai |
+| Manajemen pesanan dan antrian | Selesai | Selesai |
+| Manajemen karyawan | Selesai | Selesai |
+| Pembayaran tunai | Selesai | Selesai |
+| Riwayat dan laporan harian | Selesai | Selesai |
+| Penyimpanan file lokal (ekspor dan baca file laporan CSV) | - | Selesai |
 
 ## Dokumen
 
