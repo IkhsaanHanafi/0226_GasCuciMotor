@@ -242,7 +242,7 @@ fun DatePickerField(
     }
 }
 
-/** Daftar dengan indikator loading, pesan error, dan pesan kosong. */
+/** Daftar dengan indikator loading optimal, pesan error, dan pesan kosong. */
 @Composable
 fun <T> ListContent(
     state: ListState<T>,
@@ -259,7 +259,10 @@ fun <T> ListContent(
             state.loading && state.items.isEmpty() -> LoadingBox()
             error != null && state.items.isEmpty() -> ErrorBox(error, onRetry)
             state.items.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(emptyText, color = MaterialTheme.colorScheme.outline)
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(emptyText, color = MaterialTheme.colorScheme.outline)
+                    TextButton(onClick = onRetry) { Text("Muat Ulang") }
+                }
             }
             else -> LazyColumn(
                 contentPadding = PaddingValues(12.dp),
