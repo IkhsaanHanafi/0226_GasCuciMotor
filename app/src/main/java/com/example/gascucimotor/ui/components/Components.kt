@@ -392,3 +392,13 @@ fun DetailScaffold(
         }
     }
 }
+
+/** Helper validasi input form secara umum */
+fun validateFormInput(vararg fields: Pair<String, String>): String? {
+    for ((name, value) in fields) {
+        if (value.isBlank()) {
+            return "Field $name tidak boleh kosong"
+        }
+    }
+    return null
+}
