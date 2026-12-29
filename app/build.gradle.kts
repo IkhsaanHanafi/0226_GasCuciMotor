@@ -22,6 +22,7 @@ android {
 
     buildTypes {
         release {
+            // Konfigurasi rilis aplikasi GasCuciMotor
             optimization {
                 enable = false
             }
