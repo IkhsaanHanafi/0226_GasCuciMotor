@@ -8,8 +8,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.LocalCarWash
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.TwoWheeler
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.*
@@ -52,7 +52,7 @@ private fun AuthLogo(size: Int) {
         contentAlignment = Alignment.Center
     ) {
         Icon(
-            Icons.Default.LocalCarWash,
+            Icons.Default.TwoWheeler,
             contentDescription = null,
             tint = Indigo,
             modifier = Modifier.size((size * 0.55f).dp)
